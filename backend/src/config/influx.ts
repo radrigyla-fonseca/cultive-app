@@ -14,6 +14,7 @@ import {
 import { 
     InfluxEstufasOnline, 
     InfluxEstufaData, 
+    InfluxEstufaDataRaw, 
     InfluxTemperatura, 
     InfluxReservatorio 
 } from '../models/influx.model';
@@ -115,7 +116,7 @@ export async function getMeasurementsByPeriod(
     idEstufa: string,
     start: string,
     stop: string
-): Promise<InfluxEstufaData[]> {
+): Promise<InfluxEstufaDataRaw[]> {
 
     try {
         if (!/^\d+$/.test(idEstufa)) {
@@ -148,7 +149,7 @@ export async function getMeasurementsByPeriod(
             )
         `;
 
-        const rows = await queryApi.collectRows<InfluxEstufaData>(fluxQuery);
+        const rows = await queryApi.collectRows<InfluxEstufaDataRaw>(fluxQuery);
 
         return rows;
     }

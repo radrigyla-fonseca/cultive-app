@@ -4,7 +4,7 @@ import {
     getMeasurementsByPeriod
 } from '../config/influx';
 import { 
-    InfluxEstufaData
+    InfluxEstufaDataRaw
 } from '../models/influx.model';
 
 const TIMEZONE = 'America/Recife';
@@ -130,7 +130,7 @@ function processMeasurements(
     data: string,
     start: string,
     stop: string,
-    rows: InfluxEstufaData[]
+    rows: InfluxEstufaDataRaw[]
 ): RelatorioDiario {
 
     const report: RelatorioDiario = {

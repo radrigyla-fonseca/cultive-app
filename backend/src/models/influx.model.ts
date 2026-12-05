@@ -6,6 +6,11 @@ export interface InfluxEstufasOnline {
     um_ar: number;
     um_solo: number;
 }
+export interface InfluxEstufaDataRaw {
+    _time: string;
+    _field: string;
+    _value: number;
+}
 export interface InfluxEstufaData {
     _time: string;
     co2?: number | null;
