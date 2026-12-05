@@ -4,8 +4,8 @@ import { getEstufasOnline } from '../config/influx';
 
 export async function getEstufasOnlineController(req: Request, res: Response) {
     try {
-        // Retorna as estufas que enviaram dados dentro de 11 minutos (660)
-        const estufasOnline = await getEstufasOnline(660);
+        // Retorna as estufas que enviaram dados dentro de 6 minutos (360)
+        const estufasOnline = await getEstufasOnline(360);
 
         ResponseAPI(
             res, 
