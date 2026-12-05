@@ -36,9 +36,9 @@ const queryApi = client.getQueryApi(influxOrg);
 const bucket = `from(bucket: "${process.env.INFLUX_BUCKET}")`;
 const medicoes = `|> filter(fn: (r) => r["_measurement"] == "medicoes")`;
 
-// Retorna as estufas que enviaram dados recentemente (11 minutos)
+// Retorna as estufas que enviaram dados recentemente (6 minutos)
 export async function getEstufasOnline(
-    frequency: number = 660
+    frequency: number = 360
 ): Promise<EstufaOnline[]> {
     try {
         const fluxQuery = `
@@ -69,10 +69,10 @@ export async function getEstufasOnline(
             id: String(estufaOnline.estufa_id),
             lastSeen: estufaOnline._time,
             variables: {
-                lum: estufaOnline.lum,
-                temperatura: estufaOnline.temperatura,
-                um_ar: estufaOnline.um_ar,
-                um_solo: estufaOnline.um_solo
+                lum: estufaOnline.lum ?? null,
+                temperatura: estufaOnline.temperatura ?? null,
+                um_ar: estufaOnline.um_ar ?? null,
+                um_solo: estufaOnline.um_solo ?? null
             }
         }))
 
@@ -166,7 +166,15 @@ export async function getDataEstufa(idEstufa: string) {
             |> range(start: -30d)
             ${medicoes}
             |> filter(fn: (r) => r["estufa_id"] == ${idEstufa})
-            |> last()
+            |> group(columns: ["estufa_id", "_time"])
+            |> pivot(
+                rowKey: ["_time"],
+                columnKey: ["_field"],
+                valueColumn: "_value"
+            )
+            |> group(columns: ["estufa_id"])
+            |> sort(columns: ["_time"], desc: true)
+            |> limit(n: 1)
         `;
         const dataEstufa = await queryApi.collectRows<InfluxEstufaData>(fluxQuery);
     
@@ -224,15 +232,16 @@ export async function getDataEstufa(idEstufa: string) {
                 hour,
                 minute,
                 date,
+                day,
                 month,
                 year
             },
-            ...Object.fromEntries( // Chave-valor
-                dataEstufa.map((row: any) => [
-                    row._field,
-                    row._value
-                ])
-            )
+            co2: firstEstufa.co2 ?? null,
+            lum: firstEstufa.lum ?? null,
+            reservatorio: firstEstufa.reservatorio ?? null,
+            temperatura: firstEstufa.temperatura ?? null,
+            um_ar: firstEstufa.um_ar ?? null,
+            um_solo: firstEstufa.um_solo ?? null
         };
         return data;
     }
@@ -275,7 +284,14 @@ export async function getNivelReservatorio(idEstufa: string) {
             ${medicoes}
             |> filter(fn: (r) => r["estufa_id"] == "${idEstufa}")
             |> filter(fn: (r) => r["_field"] == "reservatorio")
-            |> last()
+            |> pivot(
+                rowKey: ["_time"],
+                columnKey: ["_field"],
+                valueColumn: "_value"
+            )
+            |> group()
+            |> sort(columns: ["_time"], desc: true)
+            |> limit(n: 1)
             `;
         const level = await queryApi.collectRows(fluxQuery);
     

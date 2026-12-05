@@ -3,7 +3,13 @@
         <ion-row>
             <ion-col size="auto" class="reservoir-percentage">
                 <div class="water-level-div">
-                    <p class="water-percentage">{{ waterLevel }}%</p>
+                    <p class="water-percentage">
+                        {{ 
+                            waterLevel !== null && waterLevel !== undefined
+                            ? waterLevel + '%'
+                            : '--'
+                        }}
+                    </p>
                 </div>
             </ion-col>
             <ion-col>

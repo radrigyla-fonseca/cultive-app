@@ -8,8 +8,12 @@ export interface InfluxEstufasOnline {
 }
 export interface InfluxEstufaData {
     _time: string;
-    _field: string;
-    _value: number;
+    co2?: number | null;
+    lum?: number | null;
+    reservatorio?: number | null;
+    temperatura?: number | null;
+    um_ar?: number | null;
+    um_solo?: number | null;
 } 
 export interface InfluxTemperatura {
     _time: string,

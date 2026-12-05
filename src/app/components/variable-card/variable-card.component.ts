@@ -30,7 +30,7 @@ export class VariableCardComponent implements OnInit {
   @Input() icon: string = '';
   @Input() min: number | string = 0;
   @Input() max: number | string = 0;
-  @Input() value: number | string = 0;
+  @Input() value: number | string | null = null;
   @Input() unit: string = '';
   @Input() condition: string = '';
   @Input() conditionClass: string = '';

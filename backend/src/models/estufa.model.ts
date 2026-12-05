@@ -25,12 +25,12 @@ export interface EstufaData {
         month: number;
         year: number;
     };
-    co2: number;
-    lum: number;
-    reservatorio: number;
-    temperatura: number;
-    um_ar: number;
-    um_solo: number;
+    co2: number | null;
+    lum: number | null;
+    reservatorio: number | null;
+    temperatura: number | null;
+    um_ar: number | null;
+    um_solo: number | null;
 }
 export interface Temperatura {
     time: string;

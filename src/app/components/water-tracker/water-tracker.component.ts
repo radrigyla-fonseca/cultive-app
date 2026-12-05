@@ -28,10 +28,12 @@ export class WaterTrackerComponent implements OnInit {
   // }
 
   // Nível de água
-  @Input() waterLevel!: number;
+  @Input() waterLevel: number | null = null;
   
   get waterLevelPercentage(): number {
-    if (!this.waterLevel) return 0;
+    if (this.waterLevel === null || this.waterLevel === undefined) {
+      return 0;
+    }
     return this.waterLevel / 100;
   }
 

@@ -97,7 +97,7 @@ export class MonitoramentoPage implements OnInit {
   }
   
   idEstufa: string | null = null;
-  waterLevel: number = 0;
+  waterLevel: number | null = null;
   // Nível do humor (barra circular de progresso)
 
   // Estado atual do humor
@@ -147,7 +147,7 @@ export class MonitoramentoPage implements OnInit {
         // Se a requisição foi um sucesso e o dado veio
         if(res && res.success && res.data) {
           const dadosEstufa = res.data;
-          this.waterLevel = dadosEstufa.reservatorio;
+          this.waterLevel = dadosEstufa.reservatorio ?? null;
           this.moodLevel = dadosEstufa.co2;
 
           // Calcula o nível de humor da planta baseado em fatores
@@ -210,10 +210,12 @@ export class MonitoramentoPage implements OnInit {
     icon: string,
     min: number,
     max: number,
-    value: number,
+    value: number | null,
     unit: string
   ) {
-    const condition = this.getCondition(value, min, max);
+    const condition = value === null
+    ? 'SEM DADOS'
+    : this.getCondition(value, min, max);
 
     return {
       title,
@@ -223,7 +225,9 @@ export class MonitoramentoPage implements OnInit {
       value,
       unit,
       condition,
-      conditionClass: condition === 'IDEAL' ? 'ideal' : 'no-ideal'
+      conditionClass: condition === 'IDEAL' ? 'ideal' : 
+                      (condition === 'ABAIXO' || condition === 'ACIMA' ? 'no-ideal' : 
+                        '')
     };
   }
 
