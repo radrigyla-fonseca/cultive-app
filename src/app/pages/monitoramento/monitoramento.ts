@@ -226,7 +226,7 @@ export class MonitoramentoPage implements OnInit {
       unit,
       condition,
       conditionClass: condition === 'IDEAL' ? 'ideal' : 
-                      (condition === 'ABAIXO' || condition === 'ACIMA' ? 'no-ideal' : 
+                      ((condition === 'ABAIXO' || condition === 'ACIMA') ? 'no-ideal' : 
                         '')
     };
   }
@@ -256,13 +256,13 @@ export class MonitoramentoPage implements OnInit {
     if(v >= min && v <= max) {
       return 'IDEAL'
     } 
-    if(v < min) {
+    if(v < min && v > 0) {
       return 'ABAIXO'
     }
     if(v > max) {
       return 'ACIMA'
     }
-    return '';
+    return 'SEM DADOS';
   }
 
   calcMoodLevel(timestamp: any, co2: number): MoodResult {
